@@ -1,5 +1,7 @@
 #lang info
 
+(define name "h2")
+
 (define collection "h2")
 (define version "0.1")
 (define deps '("base"))
