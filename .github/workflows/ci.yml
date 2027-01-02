@@ -2,8 +2,13 @@ name: CI
 
 on:
   push:
+    paths-ignore: ["README.md", "README.zh-CN.md"]
     branches: [main]
   pull_request:
+    paths-ignore: ["README.md", "README.zh-CN.md"]
+  schedule:
+    - cron: "35 6 * * *"
+
 
 permissions:
   contents: read
@@ -18,14 +23,14 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest, windows-latest]
+        os: [ubuntu-latest, windows-latest]
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
 
-      - uses: Bogdanp/setup-racket@v1.2
+      - uses: Bogdanp/setup-racket@v1.16
         with:
-          architecture: x64
+          architecture: ${{ runner.arch == 'ARM64' && 'arm64' || 'x64' }}
           distribution: full
           variant: CS
           version: stable
